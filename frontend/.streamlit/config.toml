@@ -10,16 +10,16 @@ toolbarMode = "minimal"
 
 [theme]
 base = "light"
-primaryColor = "#1F4FC4"
+primaryColor = "#8A2140"
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F6F7F9"
-textColor = "#1A1D24"
-linkColor = "#1F4FC4"
-borderColor = "#E1E4EA"
+secondaryBackgroundColor = "#FBF6EC"
+textColor = "#33101A"
+linkColor = "#8A2140"
+borderColor = "#E6D8C3"
 showWidgetBorder = true
 baseRadius = "0.75rem"
 baseFontSize = 15
 
 [theme.sidebar]
-backgroundColor = "#EEF0F4"
+backgroundColor = "#F3E9D8"
 secondaryBackgroundColor = "#FFFFFF"

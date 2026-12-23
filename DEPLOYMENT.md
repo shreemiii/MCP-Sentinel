@@ -10,7 +10,7 @@
 
 1. Download the project:
    ```bash
-   git clone https://github.com/vokebetu/MCP-Sentinel.git
+   git clone https://github.com/shreemiii/MCP-Sentinel.git
    cd MCP-Sentinel
    ```
 2. Create the settings file:

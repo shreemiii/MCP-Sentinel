@@ -1,0 +1,282 @@
+{
+ "version": 1,
+ "servers": 50019,
+ "snapshot": "2026-10-23",
+ "checked": "2026-11-15",
+ "epoch": "2025-09-01",
+ "shard": 100,
+ "usageShards": 128,
+ "columns": {
+  "id": [
+   "I",
+   0
+  ],
+  "state": [
+   "B",
+   200076
+  ],
+  "severity": [
+   "B",
+   250096
+  ],
+  "deployment": [
+   "B",
+   300116
+  ],
+  "status": [
+   "B",
+   350136
+  ],
+  "ecosystems": [
+   "B",
+   400156
+  ],
+  "day": [
+   "H",
+   450176
+  ],
+  "advisories": [
+   "H",
+   550216
+  ],
+  "direct": [
+   "B",
+   650256
+  ],
+  "epss": [
+   "H",
+   700276
+  ],
+  "kev": [
+   "B",
+   800316
+  ],
+  "tools": [
+   "H",
+   850336
+  ],
+  "endpoint": [
+   "B",
+   950376
+  ],
+  "flags": [
+   "H",
+   1000396
+  ]
+ },
+ "states": [
+  "findings_recorded",
+  "no_known_findings_in_completed_checks",
+  "checks_could_not_complete",
+  "no_package_vulnerability_path",
+  "not_assessed"
+ ],
+ "deployments": [
+  "packages_only",
+  "remote_only",
+  "packages_and_remotes",
+  "neither"
+ ],
+ "statuses": [
+  "active",
+  "deprecated",
+  "deleted"
+ ],
+ "ecosystems": [
+  "npm",
+  "pypi",
+  "mcpb",
+  "oci",
+  "nuget",
+  "cargo"
+ ],
+ "endpoints": [
+  null,
+  "answers",
+  "gated",
+  "down",
+  "unknown"
+ ],
+ "flags": [
+  "repository",
+  "github",
+  "secret_setting",
+  "secret_header",
+  "pinned",
+  "sbom",
+  "tool_hints",
+  "provenance",
+  "destructive_tool",
+  "archived",
+  "repository_missing"
+ ],
+ "rows": {
+  "servers": 50019,
+  "server_package_declarations": 20456,
+  "repositories": 27323,
+  "remote_endpoints": 33965,
+  "dependency_edges": 2158770,
+  "dependency_resolutions": 16263,
+  "assessment_checks": 317347,
+  "security_findings": 19406,
+  "evidence_observations": 86920,
+  "tool_observations": 16055,
+  "cve_observations": 4204,
+  "advisory_identifiers": 3327
+ },
+ "tables": {
+  "tables": 24,
+  "views": 5
+ },
+ "checks": {
+  "dependency_advisories": {
+   "finding_found": 6048,
+   "missing_identifier": 542,
+   "no_known_finding": 10134,
+   "not_applicable": 30150,
+   "unsupported": 3148
+  },
+  "dependency_resolution": {
+   "evidence_found": 16182,
+   "missing_identifier": 5,
+   "not_applicable": 30150,
+   "not_found": 537,
+   "unsupported": 3148
+  },
+  "direct_package_advisories": {
+   "finding_found": 10,
+   "missing_identifier": 5,
+   "no_known_finding": 16891,
+   "not_applicable": 30337,
+   "unsupported": 3207
+  },
+  "endpoint_status": {
+   "evidence_found": 48174,
+   "not_found": 499
+  },
+  "package_metadata": {
+   "evidence_found": 16617,
+   "missing_identifier": 5,
+   "not_found": 264,
+   "unsupported": 3148
+  },
+  "repository_metadata": {
+   "evidence_found": 280,
+   "missing_identifier": 92,
+   "not_found": 28
+  },
+  "tool_metadata": {
+   "access_restricted": 400,
+   "evidence_found": 866,
+   "missing_identifier": 14499,
+   "not_found": 81981
+  }
+ },
+ "sources": [
+  {
+   "key": "agora",
+   "name": "Agora (openforallofus.com)",
+   "attribution": "Endpoint observations from Agora (openforallofus.com), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "url": "https://openforallofus.com/data"
+  },
+  {
+   "key": "cisa_kev",
+   "name": "CISA Known Exploited Vulnerabilities",
+   "attribution": null,
+   "license": "CC0 1.0",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+  },
+  {
+   "key": "cve_org",
+   "name": "CVE.org (CVE Services API)",
+   "attribution": "CVE records from CVE.org",
+   "license": "CVE Terms of Use",
+   "url": "https://www.cve.org"
+  },
+  {
+   "key": "epss",
+   "name": "FIRST EPSS",
+   "attribution": "EPSS scores from FIRST.org",
+   "license": "Free use; attribution requested",
+   "url": "https://www.first.org/epss"
+  },
+  {
+   "key": "ghsa",
+   "name": "GitHub Advisory Database",
+   "attribution": "GitHub Advisory Database (CC BY 4.0)",
+   "license": "CC BY 4.0",
+   "url": "https://github.com/advisories"
+  },
+  {
+   "key": "github",
+   "name": "GitHub REST API",
+   "attribution": "Repository metadata from the GitHub REST API",
+   "license": "GitHub Terms of Service",
+   "url": "https://api.github.com"
+  },
+  {
+   "key": "nvd",
+   "name": "NIST National Vulnerability Database",
+   "attribution": "This product uses data from the NVD API but is not endorsed or certified by the NVD",
+   "license": "US government work; NVD notice requested",
+   "url": "https://nvd.nist.gov"
+  },
+  {
+   "key": "osv",
+   "name": "OSV.dev",
+   "attribution": "Vulnerability data from OSV.dev and its upstream databases",
+   "license": "Records keep upstream licences (GHSA and PyPA advisories are CC BY 4.0)",
+   "url": "https://osv.dev"
+  },
+  {
+   "key": "mcp_registry",
+   "name": "Official MCP Registry",
+   "attribution": "Data from the Official MCP Registry (registry.modelcontextprotocol.io)",
+   "license": "Publisher-supplied metadata; no separate data licence; aggregator access documented by the registry",
+   "url": "https://registry.modelcontextprotocol.io"
+  },
+  {
+   "key": "policylayer",
+   "name": "PolicyLayer MCP Server Catalogue",
+   "attribution": "Tool data from the PolicyLayer MCP Server Catalogue, CC BY 4.0",
+   "license": "CC BY 4.0",
+   "url": "https://huggingface.co/datasets/PolicyLayer/mcp-server-catalogue"
+  },
+  {
+   "key": "pypi_integrity",
+   "name": "PyPI Integrity API (PEP 740)",
+   "attribution": "Provenance metadata from the PyPI Integrity API",
+   "license": "PyPI terms of use",
+   "url": "https://docs.pypi.org/api/integrity/"
+  },
+  {
+   "key": "pypi",
+   "name": "PyPI JSON API",
+   "attribution": "Package metadata from PyPI",
+   "license": "PyPI terms of use",
+   "url": "https://pypi.org"
+  },
+  {
+   "key": "toolhive",
+   "name": "ToolHive Registry (stacklok/toolhive-catalog)",
+   "attribution": "Tool definitions from the ToolHive catalog (Apache-2.0)",
+   "license": "Apache-2.0",
+   "url": "https://github.com/stacklok/toolhive-catalog"
+  },
+  {
+   "key": "deps_dev",
+   "name": "deps.dev (Open Source Insights)",
+   "attribution": "Dependency data from deps.dev (Google Open Source Insights)",
+   "license": "Open Source Insights terms; CC BY 4.0 data",
+   "url": "https://deps.dev"
+  },
+  {
+   "key": "npm",
+   "name": "npm Registry",
+   "attribution": "Package metadata from the npm public registry",
+   "license": "npm public registry metadata",
+   "url": "https://registry.npmjs.org"
+  }
+ ]
+}

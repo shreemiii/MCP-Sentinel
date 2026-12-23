@@ -1,8 +1,74 @@
 # MCP Sentinel
 
-Security search for the 50,019 servers in the Official MCP Registry.
+**Know what you plug into your AI.** Security search for all 50,019 servers in the Official MCP Registry.
 
-**Team #2:** Sana Shaik, Shreem Dixit, Sahir Shaik, Dias Utebekov
+### [Open the live site](https://mcp-sentinel-live.onrender.com)
+
+[![MCP Sentinel: every dot is one real MCP server](docs/images/home.jpg)](https://mcp-sentinel-live.onrender.com)
+
+A group project by Sana Shaik, Shreem Dixit, Sahir Shaik and Dias Utebekov.
+
+## Why it matters
+
+MCP servers let AI assistants read files, query databases and move money. Each one is a supplier with access to your systems, and 17,204 of those now listed were last published in October 2026 alone. MCP Sentinel answers four questions:
+
+| Who asks | Question | Where |
+|---|---|---|
+| Security teams | Can we approve this server? | A review sheet per server, with an SBOM download |
+| Platform teams | What are our developers running? | **My setup**: paste a Claude, Cursor, VS Code or Codex settings file and hold it against your own rules |
+| Incident response | Are we hit by today's vulnerability? | **Blast radius**: every server that would install a library, and the path to it |
+| Maintainers | Which upgrade helps the most people? | **Fix first**: upgrades ranked by how many servers each one clears |
+
+## What the data says
+
+- 6,048 of 48,673 listed servers would install something with a known vulnerability.
+- Upgrading one library, `zod`, clears 4,123 of them (68%). Five upgrades clear 4,656 (77%).
+- 17 servers would install a version with a vulnerability on the US government's list of those used in attacks.
+- 62% of servers are hosted elsewhere and declare no package. Nothing can be looked up, so MCP Sentinel says so. "Not checked" never means "safe".
+
+These are results for a fresh install on the lookup date (November 2026), not a scan of running systems.
+
+| | |
+|---|---|
+| ![Dashboard where every chart is a filter](docs/images/dashboard.jpg) | ![Blast radius of one library](docs/images/blast-radius.jpg) |
+| ![Upgrades ranked by servers cleared](docs/images/fix-first.jpg) | ![A settings file checked against rules](docs/images/my-setup.jpg) |
+| ![Review sheet for one server](docs/images/review.jpg) | ![Questions answered from stored data](docs/images/ask.jpg) |
+
+## Two ways to use it
+
+| | Live site (`web/`) | Local console |
+|---|---|---|
+| Runs on | Any browser, nothing to install | Your machine, with Docker |
+| Built with | Next.js, TypeScript, WebGL2 | PostgreSQL 17 with pgvector, FastAPI, Streamlit, Spark |
+| Data | The same 50,019 servers, packed into 9 MB of static files | The full database: 24 tables, 2.2 million dependency links |
+| Questions | Fixed rules over the data, no AI model | An OpenAI assistant with numbered sources (your own key) |
+
+```mermaid
+flowchart LR
+  A[Public sources] --> B[(PostgreSQL)]
+  B --> C[FastAPI + Streamlit console]
+  B --> D[Spark analytics]
+  B --> E[export_site.py] --> F[Static files] --> G[Live site in the browser]
+```
+
+### Work on the live site
+
+```bash
+cd web
+npm ci
+npm run dev
+```
+
+Open <http://localhost:3200>. `npm test`, `npm run lint` and `npm run typecheck` check it. To rebuild its data from the full local database below:
+
+```bash
+docker compose build importer
+docker compose run --rm --user "$(id -u)" -v "$PWD/web/public/data:/out" --entrypoint python importer -I scripts/export_site.py /out
+```
+
+`render.yaml` publishes the site on Render's free static hosting.
+
+# Local console
 
 ## What it shows
 
@@ -23,7 +89,7 @@ Security search for the 50,019 servers in the Official MCP Registry.
 
 1. Download the project and create the settings file:
    ```bash
-   git clone https://github.com/vokebetu/MCP-Sentinel.git
+   git clone https://github.com/shreemiii/MCP-Sentinel.git
    cd MCP-Sentinel
    cp .env.example .env
    ```
@@ -55,7 +121,7 @@ docker compose run --rm importer migrate
 
 1. Download the project:
    ```bash
-   git clone https://github.com/vokebetu/MCP-Sentinel.git
+   git clone https://github.com/shreemiii/MCP-Sentinel.git
    cd MCP-Sentinel
    ```
 2. Create the settings file:
@@ -165,7 +231,7 @@ Exports four database views (read-only), builds Bronze/Silver/Gold Parquet files
 
 ## Run the tests
 
-1. Install (once):
+1. Install (once, with Python 3.12 or newer):
    ```bash
    python3 -m venv .venv
    .venv/bin/pip install -r requirements-dev.txt
@@ -217,7 +283,8 @@ Missing values use one vocabulary: **— Not applicable** (the check does not ap
 | Folder | Contents |
 |---|---|
 | `backend/` | FastAPI API |
-| `frontend/` | Streamlit web app |
+| `web/` | Live site (Next.js, static files) |
+| `frontend/` | Streamlit console |
 | `database/` | Tables and views (`schema/`), report queries (`queries/`), database image (`Dockerfile`) |
 | `scripts/` | Import, check, backup, restore, package lookup |
 | `analytics/` | Spark pipeline, SQL reports, K-Means |
