@@ -14,7 +14,7 @@ from sentinel_ui import (
 )
 
 BACKEND_URL = os.environ.get("BACKEND_URL", "http://localhost:8000").rstrip("/")
-BAR_COLOR = "#1F4FC4"
+BAR_COLOR = "#8A2140"
 OUTCOME_LABELS = {
     "finding_found": "Finding found", "no_known_finding": "No known finding", "evidence_found": "Evidence found", "not_found": "Not found at source",
     "missing_identifier": "Missing identifier", "not_applicable": "Not applicable", "unsupported": "Unsupported ecosystem",
@@ -52,42 +52,42 @@ PLAIN_OUTCOMES = {"finding_found": "advisories found", "no_known_finding": "chec
 SEVERITY_CLASS = {"CRITICAL": "sev-critical", "HIGH": "sev-high", "MODERATE": "sev-moderate", "LOW": "sev-low"}
 THEME_CSS = """
 <style>
-:root {--ms-canvas:#F6F7F9; --ms-surface:#FFFFFF; --ms-border:#E1E4EA; --ms-text:#1A1D24; --ms-muted:#5B6170; --ms-side:#EEF0F4;
-       --ms-accent:#1F4FC4; --ms-accent-light:#EAF0FD;}
+:root {--ms-canvas:#FBF6EC; --ms-surface:#FFFFFF; --ms-border:#E6D8C3; --ms-text:#33101A; --ms-muted:#75504F; --ms-side:#F3E9D8;
+       --ms-accent:#8A2140; --ms-accent-light:#F8E7E3;}
 [data-testid="stSidebar"] {min-width: 230px !important; max-width: 230px !important;}
 .ms-sub {color: var(--ms-muted); font-size: 0.9rem; margin-top: -0.6rem;}
 .ms-chip {display:inline-block; padding:0.08rem 0.55rem; border-radius:999px; font-size:0.78rem; border:1px solid var(--ms-border);
-          background:#F1F3F7; color:var(--ms-text); margin:0 0.25rem 0.15rem 0; white-space:nowrap;}
+          background:#F6EDDD; color:var(--ms-text); margin:0 0.25rem 0.15rem 0; white-space:nowrap;}
 .ms-chip.status-active {background:#E7F6EC; border-color:#B7E1C3; color:#0F5A2A;}
 .ms-chip.status-deprecated {background:#FFF4E0; border-color:#F2D29B; color:#7A4A00;}
-.ms-chip.status-deleted {background:#EEF0F4; color:#5B6170;}
-.ms-chip.deploy {background:var(--ms-accent-light); border-color:#C9D6F7; color:#16357F;}
+.ms-chip.status-deleted {background:#F3E9D8; color:#75504F;}
+.ms-chip.deploy {background:var(--ms-accent-light); border-color:#E5BDB9; color:#6D1F3B;}
 .ms-chip.sev-critical {background:#FDE8E8; border-color:#F3B4B4; color:#8A1C1C;}
 .ms-chip.sev-high {background:#FFF0E3; border-color:#F6C79E; color:#8A3F00;}
 .ms-chip.sev-moderate {background:#FFF9DB; border-color:#EDDB8C; color:#6B5300;}
-.ms-chip.sev-low {background:#EEF0F4; color:#3D4351;}
-.ms-strip {background:#EEF3FC; border:1px solid #D5E0F7; color:#1A2B55; border-radius:10px; padding:0.45rem 0.8rem; font-size:0.86rem; margin:0.3rem 0 0.6rem;}
-.st-key-selection_bar {position: sticky; bottom: 0.8rem; z-index: 60; background:#1A1D24; border-radius: 12px; padding: 0.3rem 0.8rem;
+.ms-chip.sev-low {background:#F3E9D8; color:#5A3A38;}
+.ms-strip {background:#F8EDD6; border:1px solid #E8D2A0; color:#4A2A10; border-radius:10px; padding:0.45rem 0.8rem; font-size:0.86rem; margin:0.3rem 0 0.6rem;}
+.st-key-selection_bar {position: sticky; bottom: 0.8rem; z-index: 60; background:#33101A; border-radius: 12px; padding: 0.3rem 0.8rem;
                        width: fit-content !important; margin: 0.6rem auto 0; box-shadow: 0 6px 18px rgba(16,24,40,0.25);}
 .st-key-selection_bar p {color:#FFFFFF; margin:0;}
 .st-key-results_card, .st-key-filter_panel {background: var(--ms-surface); border:1px solid var(--ms-border); border-radius: 12px; padding: 0.7rem 0.9rem;}
 .st-key-search_box input {height: 52px; font-size: 16px;}
 [data-testid="stTextInputRootElement"], [data-testid="stNumberInputContainer"], [data-testid="stTextAreaRootElement"],
 [data-testid="stChatInput"] > div, [data-testid="stSelectbox"] [role="group"],
-[data-testid="stMultiSelect"] [role="group"] {background-color: #FFFFFF !important; border: 1px solid #8C93A0 !important;}
+[data-testid="stMultiSelect"] [role="group"] {background-color: #FFFFFF !important; border: 1px solid #A98579 !important;}
 [data-testid="stTextInputRootElement"]:hover, [data-testid="stNumberInputContainer"]:hover, [data-testid="stChatInput"] > div:hover,
-[data-testid="stSelectbox"] [role="group"]:hover {border-color: #5B6170 !important;}
+[data-testid="stSelectbox"] [role="group"]:hover {border-color: #75504F !important;}
 [data-testid="stTextInputRootElement"]:focus-within, [data-testid="stNumberInputContainer"]:focus-within,
 [data-testid="stTextAreaRootElement"]:focus-within, [data-testid="stChatInput"] > div:focus-within,
 [data-testid="stSelectbox"] [role="group"]:focus-within {border-color: var(--ms-accent) !important;
-  box-shadow: 0 0 0 3px rgba(31, 79, 196, 0.22) !important;}
+  box-shadow: 0 0 0 3px rgba(138, 33, 64, 0.22) !important;}
 [data-testid="stTextInputRootElement"] input::placeholder, [data-testid="stChatInput"] textarea::placeholder,
-[data-testid="stTextAreaRootElement"] textarea::placeholder {color: #6B7280 !important; opacity: 1 !important;}
+[data-testid="stTextAreaRootElement"] textarea::placeholder {color: #75504F !important; opacity: 1 !important;}
 [data-testid="stTextInputRootElement"]:has(input:disabled), [data-testid="stNumberInputContainer"]:has(input:disabled),
 [data-testid="stChatInput"] > div:has(textarea:disabled), [data-testid="stSelectbox"] [role="group"]:has(input:disabled)
-{background-color: #EEF0F4 !important; border-color: #E1E4EA !important; cursor: not-allowed;}
-[data-testid="stTextInputRootElement"] input:disabled, [data-testid="stChatInput"] textarea:disabled {color: #8A8F9C !important;
-  -webkit-text-fill-color: #8A8F9C;}
+{background-color: #F3E9D8 !important; border-color: #E6D8C3 !important; cursor: not-allowed;}
+[data-testid="stTextInputRootElement"] input:disabled, [data-testid="stChatInput"] textarea:disabled {color: #7D615C !important;
+  -webkit-text-fill-color: #7D615C;}
 .stMainBlockContainer {padding-top: 2.2rem;}
 .ms-title {font-size: 1.35rem; font-weight: 700; margin: 0 0 0.6rem 0; color: var(--ms-text);}
 .st-key-results_card [data-testid="stDataFrame"], .st-key-results_card [data-testid="stDataEditor"] {background: var(--ms-surface);}
@@ -900,17 +900,17 @@ def compare_table(entries, sections, title, diff_only):
 
 COMPARE_CSS = """
 <style>
-.cmp-wrap {max-height: 70vh; overflow: auto; border: 1px solid #E1E4EA; border-radius: 12px; background: #FFFFFF;}
-table.cmp {border-collapse: separate; border-spacing: 0; width: 100%; font-size: 0.86rem; color: #1A1D24;}
-table.cmp th, table.cmp td {border-bottom: 1px solid #EEF0F4; padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; word-break: break-word;}
-table.cmp thead th {position: sticky; top: 0; z-index: 3; background: #F1F3F7; font-weight: 600; border-bottom: 1px solid #E1E4EA;}
-table.cmp thead th a {color: #1F4FC4; text-decoration: none;}
-table.cmp tbody th {width: 22%; font-weight: 500; color: #5B6170; background: #FFFFFF;}
+.cmp-wrap {max-height: 70vh; overflow: auto; border: 1px solid #E6D8C3; border-radius: 12px; background: #FFFFFF;}
+table.cmp {border-collapse: separate; border-spacing: 0; width: 100%; font-size: 0.86rem; color: #33101A;}
+table.cmp th, table.cmp td {border-bottom: 1px solid #F3E9D8; padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; word-break: break-word;}
+table.cmp thead th {position: sticky; top: 0; z-index: 3; background: #F6EDDD; font-weight: 600; border-bottom: 1px solid #E6D8C3;}
+table.cmp thead th a {color: #8A2140; text-decoration: none;}
+table.cmp tbody th {width: 22%; font-weight: 500; color: #75504F; background: #FFFFFF;}
 table.cmp td.diff {background: #FFF8E6; font-weight: 600;}
 .cmp-diff-mark {display:inline-block; color:#8A3F00; font-weight:700; margin-right:0.3rem;}
-.cmp-info {color:#5B6170; cursor:help;}
-tr.cmp-section th {background: #EAF0FD; color: #16357F; font-weight: 700; text-transform: none;}
-td.cmp-empty {color:#5B6170; font-style: italic;}
+.cmp-info {color:#75504F; cursor:help;}
+tr.cmp-section th {background: #F8E7E3; color: #6D1F3B; font-weight: 700; text-transform: none;}
+td.cmp-empty {color:#75504F; font-style: italic;}
 </style>
 """
 

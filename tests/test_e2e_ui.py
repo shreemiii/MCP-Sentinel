@@ -395,12 +395,12 @@ def test_text_inputs_are_white_bordered_and_show_focus(page):
     open_search(page)
     root = '.st-key-search_box [data-testid="stTextInputRootElement"]'
     background, border, width, _ = styles(page, root)
-    assert background == "rgb(255, 255, 255)" and border == "rgb(140, 147, 160)" and width == "1px"
+    assert background == "rgb(255, 255, 255)" and border == "rgb(169, 133, 121)" and width == "1px"
     placeholder = page.locator(f"{root} input").evaluate("e => getComputedStyle(e, '::placeholder').color")
-    assert placeholder == "rgb(107, 114, 128)"
+    assert placeholder == "rgb(117, 80, 79)"
     page.get_by_placeholder(SEARCH_BOX).focus()
     page.wait_for_timeout(300)
-    assert "rgba(31, 79, 196" in styles(page, root)[3] and styles(page, root)[1] == "rgb(31, 79, 196)"
+    assert "rgba(138, 33, 64" in styles(page, root)[3] and styles(page, root)[1] == "rgb(138, 33, 64)"
     assert styles(page, '.st-key-f_page_size [role="group"]')[0] == "rgb(255, 255, 255)"
     search_for(page, "ac.snag/snag", expect="ac.snag/snag")
     row = grid_rows(page)[0]
@@ -411,7 +411,7 @@ def test_text_inputs_are_white_bordered_and_show_focus(page):
     page.wait_for_timeout(2500)
     if page.locator('[data-testid="stChatInput"]').count():
         background, border, width, _ = styles(page, '[data-testid="stChatInput"] > div')
-        assert background == "rgb(255, 255, 255)" and border == "rgb(140, 147, 160)" and width == "1px"
+        assert background == "rgb(255, 255, 255)" and border == "rgb(169, 133, 121)" and width == "1px"
     shot(page, "11_ai_input")
 
 

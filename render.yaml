@@ -1,0 +1,27 @@
+# Free hosting for the public site: static files only, no server and no database.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: mcp-sentinel-live
+    runtime: static
+    rootDir: web
+    buildCommand: npm ci && npm run build
+    staticPublishPath: out
+    envVars:
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://mcp-sentinel-live.onrender.com
+      - key: NODE_VERSION
+        value: "22"
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /data/*
+        name: Cache-Control
+        value: public, max-age=3600
